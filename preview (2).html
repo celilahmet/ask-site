@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Celil ❤️ Nisan</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #8B0000, #ff4d4d, #ffffff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Ortak kart */
+.card {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 25px;
+    text-align: center;
+    color: white;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    animation: fadeIn 1.5s ease;
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 20px;
+    background: white;
+    color: #b30000;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 15px;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* sayfalar */
+.page {
+    display: none;
+}
+
+.active {
+    display: block;
+}
+
+/* görsel */
+img {
+    width: 100%;
+    border-radius: 20px;
+    margin-top: 15px;
+}
+
+/* animasyon */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <!-- SAYFA 1 -->
+    <div id="page1" class="page active">
+        <h1>Celil ❤️ Nisan</h1>
+        <h2>2. Yıl Dönümümüz Kutlu Olsun 💖</h2>
+
+        <p>Seninle geçen her an hayatımın en güzel hikayesi...</p>
+
+        <button onclick="mesajGoster()">Mesajımı Aç 💌</button>
+
+        <p id="mesaj" style="display:none; margin-top:15px; line-height:1.6;">
+            Hayatımda olduğun için dünyanın en şanslı adamı benim.<br><br>
+            Seni tanımadan önce gerçekten yaşamadığımı, seni tanıdıktan sonra fark ettim.<br><br>
+            İyi ki hayatımdasın sevgilim…<br>
+            Ömrümün sonuna kadar yanımda olman dileğiyle.<br><br>
+            Seni çok seviyorum ❤️
+        </p>
+
+        <button onclick="sayfaDegis()">İlerle ➜</button>
+    </div>
+
+    <!-- SAYFA 2 -->
+    <div id="page2" class="page">
+        <h2>Dünüm, Bugünüm, Yarınım ❤️</h2>
+
+        <!-- SENİN GÖRSELİN -->
+        <img src="foto.jpg" alt="Aşkımız">
+
+        <p style="margin-top:15px; font-size:18px;">
+            Dünüm, Bugünüm, Yarınım ❤️
+        </p>
+
+        <button onclick="geriDon()">⬅ Geri Dön</button>
+    </div>
+
+</div>
+
+<script>
+
+function mesajGoster() {
+    document.getElementById("mesaj").style.display = "block";
+}
+
+/* sayfa geçiş */
+function sayfaDegis() {
+    document.getElementById("page1").classList.remove("active");
+    document.getElementById("page2").classList.add("active");
+}
+
+function geriDon() {
+    document.getElementById("page2").classList.remove("active");
+    document.getElementById("page1").classList.add("active");
+}
+
+</script>
+
+</body>
+</html>
